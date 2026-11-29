@@ -125,7 +125,9 @@ const FICHES = [{"n": 1, "t": "La croissance économique", "c": "#1f3a6b", "p": 
 class Component extends ThemeLogic {
 constructor(p) {
   super(p);
-  this.state = Object.assign({}, this.state || {}, { rd: -1 });
+  let rd0 = -1;
+  try { const m = (window.location.hash || '').match(/^#ch([1-9])$/); if (m) { rd0 = FICHES.findIndex(f => String(f.n) === m[1]); if (rd0 >= 0) setTimeout(() => { try { const r = document.getElementById('lecteur'); if (r) r.scrollIntoView({ block: 'start' }); } catch (e) {} }, 300); } } catch (e) {}
+  this.state = Object.assign({}, this.state || {}, { rd: rd0 });
   try { window.addEventListener('keydown', e => { if (e.key === 'Escape' && this.state.rd >= 0) this.setState({ rd: -1 }); }); } catch (e) {}
 }
 renderVals() {
